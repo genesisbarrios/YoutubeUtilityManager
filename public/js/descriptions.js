@@ -50,7 +50,15 @@ if (typeof document !== "undefined") (function () {
   let loadedFor = null, loading = false, mode = "replaceAll", plan = [], backup = new Map();
 
   // ---------- Load videos ----------
-  async function loadVideos(force) {
+  // Awaitable: callers that arrive mid-load get the load already in flight.
+  let loadPromise = null;
+  function loadVideos(force) {
+    if (loading) return loadPromise;
+    loadPromise = loadVideosNow(force);
+    return loadPromise;
+  }
+
+  async function loadVideosNow(force) {
     const me = YUM.me();
     if (!me || loading || (!force && loadedFor === me.id)) return;
     if (!me.uploads) { $("vidCount").textContent = "No uploads playlist found for this channel."; return; }
@@ -346,6 +354,17 @@ if (typeof document !== "undefined") (function () {
     if (!fail) { backup.clear(); $("revertDescBtn").hidden = true; }
     $("revertDescBtn").disabled = false;
   });
+
+  // Open the editor with these videos selected (used by Bulk Actions → Edit captions)
+  YUM.editDescriptions = async (ids) => {
+    location.hash = "#descriptions";
+    await loadVideos(false);
+    await fetchVideoDetails(ids.filter((id) => !videos.has(id)));
+    selected.clear();
+    ids.forEach((id) => videos.has(id) && selected.add(id));
+    $("vidSearch").value = "";
+    renderVideos();
+  };
 
   // Load the video list the first time the tool is opened while signed in.
   const maybeLoad = () => { if (location.hash === "#descriptions" && YUM.me()) loadVideos(false); };

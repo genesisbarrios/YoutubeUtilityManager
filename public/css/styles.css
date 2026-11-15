@@ -211,3 +211,21 @@ textarea { resize: vertical; }
 .gate-tools li { background: var(--surface-2); border-radius: 10px; padding: 10px 12px; }
 .gate-tools strong { display: block; font-size: 15px; }
 .gate-tools span { color: var(--muted); font-size: 13px; }
+
+/* Bulk Actions */
+.bulk-filters { align-items: flex-end; margin-bottom: 8px; }
+.bulk-filters input[type=date] { width: 100%; background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font: inherit; padding: 9px 12px; color-scheme: dark; }
+.bulk-reload { margin-bottom: 4px; }
+.bulk-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.bulk-selectall { display: flex; gap: 14px; }
+.linkish { background: none; border: 0; padding: 0; font: inherit; font-size: 14px; color: var(--accent); cursor: pointer; }
+.linkish:hover { text-decoration: underline; }
+.bulk-list { max-height: 560px; }
+[data-action-panel][hidden] { display: none; } /* .stack sets display:flex, which would override [hidden] */
+.pager { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 12px 0 20px; font-size: 14px; }
+.bulk-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-bottom: 12px; }
+.bulk-actions .tabs { flex: 1; margin-bottom: 0; min-width: 280px; }
+.bulk-actions .tab { font-size: 14px; }
+.bulk-progress { margin-top: 12px; }
+.bulk-progress .status a { color: var(--success); }
+.comment-list small { display: block; margin-top: 4px; font-size: 12px; }

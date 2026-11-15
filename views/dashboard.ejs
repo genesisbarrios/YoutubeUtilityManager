@@ -17,6 +17,7 @@
       <ul class="gate-tools">
         <li><strong>Mass Comment Reply</strong><span>Reply to many comments on a video at once, filtered by keyword.</span></li>
         <li><strong>Mass Description Editor</strong><span>Replace, find &amp; replace, or add text across many video descriptions.</span></li>
+        <li><strong>Bulk Actions</strong><span>Browse, search and filter all your videos, then download them, edit their captions or reply to their comments in one go.</span></li>
       </ul>
       <button id="signInBtn" class="btn primary" type="button" disabled>Sign in with Google</button>
       <p id="gateError" class="error" hidden></p>
@@ -38,6 +39,7 @@
         <nav class="side-links">
           <a href="#comments" data-tool-link="comments">Mass Comment Reply</a>
           <a href="#descriptions" data-tool-link="descriptions">Mass Description Editor</a>
+          <a href="#bulk" data-tool-link="bulk">Bulk Actions</a>
           <a href="/">Downloader ↗</a>
         </nav>
         <button id="signOutBtn" class="btn ghost small" type="button">Sign out</button>
@@ -160,10 +162,127 @@
           <p class="hint">Each update uses 50 of your daily 10,000 YouTube API quota units, which is about 200 videos a day. Titles, tags and categories are kept as they are.</p>
         </div>
       </div>
+
+      <div class="card tool" data-tool="bulk" hidden>
+        <h2>Bulk Actions</h2>
+        <p class="muted">Every video on your channel in one list. Search and filter it, select the videos you want (or all of them), then download them, edit their captions or reply to their comments.</p>
+
+        <div class="row bulk-filters">
+          <div class="field"><input id="bkSearch" type="text" placeholder="Search titles and descriptions…"></div>
+          <div class="field narrow">
+            <select id="bkPrivacy" aria-label="Visibility">
+              <option value="">All visibility</option>
+              <option value="public">Public</option>
+              <option value="unlisted">Unlisted</option>
+              <option value="private">Private</option>
+            </select>
+          </div>
+          <div class="field narrow">
+            <select id="bkSort" aria-label="Sort">
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="views">Most views</option>
+              <option value="comments">Most comments</option>
+              <option value="title">Title A–Z</option>
+            </select>
+          </div>
+        </div>
+        <div class="row bulk-filters">
+          <div class="field narrow"><label class="opt-label" for="bkFrom">Published from</label><input id="bkFrom" type="date"></div>
+          <div class="field narrow"><label class="opt-label" for="bkTo">to</label><input id="bkTo" type="date"></div>
+          <div class="field narrow">
+            <label class="opt-label" for="bkPageSize">Per page</label>
+            <select id="bkPageSize"><option>25</option><option selected>50</option><option>100</option></select>
+          </div>
+          <button id="bkReload" class="btn ghost small bulk-reload" type="button">Reload my videos</button>
+        </div>
+
+        <div class="matches-head bulk-head">
+          <label class="check"><input id="bkPageAll" type="checkbox"> <span id="bkCount">Loading your videos…</span></label>
+          <span class="bulk-selectall">
+            <button id="bkSelectMatching" class="linkish" type="button" hidden></button>
+            <button id="bkClear" class="linkish" type="button" hidden>Clear selection</button>
+          </span>
+        </div>
+        <ul id="bkList" class="video-list bulk-list"></ul>
+        <div class="pager">
+          <button id="bkPrev" class="btn ghost small" type="button">‹ Prev</button>
+          <span id="bkPageInfo" class="muted"></span>
+          <button id="bkNext" class="btn ghost small" type="button">Next ›</button>
+        </div>
+
+        <div class="bulk-actions">
+          <strong id="bkSelected">0 selected</strong>
+          <div class="tabs" id="bkActions" role="tablist">
+            <button type="button" class="tab active" data-action="download">Download</button>
+            <button type="button" class="tab" data-action="captions">Edit captions</button>
+            <button type="button" class="tab" data-action="comments">Reply to comments</button>
+          </div>
+        </div>
+
+        <div data-action-panel="download" class="stack">
+          <div class="row">
+            <div class="field narrow">
+              <label class="opt-label" for="bkMode">Format</label>
+              <select id="bkMode"><option value="video">Video</option><option value="audio">Audio only</option></select>
+            </div>
+            <div class="field narrow" data-for-mode="video">
+              <label class="opt-label" for="bkQuality">Quality</label>
+              <select id="bkQuality"><option value="best">Best</option><option>2160</option><option>1440</option><option selected>1080</option><option>720</option><option>480</option></select>
+            </div>
+            <div class="field narrow" data-for-mode="video">
+              <label class="opt-label" for="bkContainer">File</label>
+              <select id="bkContainer"><option value="mp4">MP4</option><option value="mov">MOV</option><option value="mkv">MKV</option><option value="webm">WebM</option></select>
+            </div>
+            <div class="field narrow" data-for-mode="audio" hidden>
+              <label class="opt-label" for="bkAudio">Audio</label>
+              <select id="bkAudio"><option value="mp3">MP3 320</option><option value="wav">WAV</option><option value="m4a">M4A</option><option value="flac">FLAC</option></select>
+            </div>
+          </div>
+          <button id="bkDownloadBtn" class="btn primary" type="button">Download selected</button>
+          <ul id="bkDownloads" class="comment-list bulk-progress" hidden></ul>
+          <p class="hint">Videos download one at a time on this computer, and each file saves as it finishes (your browser may ask to allow multiple downloads). Private videos can't be downloaded.</p>
+        </div>
+
+        <div data-action-panel="captions" class="stack" hidden>
+          <p class="muted">Opens the selected videos in the Mass Description Editor, where you can replace their captions, find &amp; replace text, or add a line, then preview before anything changes.</p>
+          <button id="bkCaptionsBtn" class="btn primary" type="button">Edit captions of selected</button>
+        </div>
+
+        <div data-action-panel="comments" class="stack" hidden>
+          <div class="row">
+            <div class="field">
+              <label class="opt-label" for="bkKeyword">Keyword filter (optional)</label>
+              <input id="bkKeyword" type="text" placeholder="e.g. beat">
+            </div>
+            <div class="field narrow">
+              <label class="opt-label" for="bkMaxPer">Per video, scan up to</label>
+              <select id="bkMaxPer"><option value="100" selected>100 comments</option><option value="300">300 comments</option><option value="500">500 comments</option></select>
+            </div>
+          </div>
+          <label class="check"><input id="bkSkipReplied" type="checkbox" checked> Skip threads I've already replied to</label>
+          <button id="bkFindBtn" class="btn primary" type="button">Find comments on selected</button>
+          <div id="bkCommentsBox" hidden>
+            <div class="matches-head">
+              <label class="check"><input id="bkCommentsAll" type="checkbox" checked> <span id="bkCommentCount"></span></label>
+            </div>
+            <ul id="bkComments" class="comment-list"></ul>
+            <div class="field">
+              <label class="opt-label" for="bkReplyText">Reply text</label>
+              <textarea id="bkReplyText" rows="3" placeholder="Thanks for listening! 🔥"></textarea>
+            </div>
+            <button id="bkReplyBtn" class="btn primary" type="button">Reply to selected comments</button>
+            <p class="hint">Replies go out one at a time with a short delay. Each reply uses 50 of your 10,000 daily YouTube API quota units (about 200 replies a day).</p>
+          </div>
+        </div>
+
+        <div id="bkFeedback" class="alert" hidden></div>
+      </div>
     </section>
   </main>
 
   <script src="/js/dashboard.js"></script>
   <script src="/js/descriptions.js"></script>
+  <script src="/js/bulk.js"></script>
 </body>
 </html>

@@ -236,6 +236,13 @@
     YUM.editDescriptions(ids);
   });
 
+  // Edit tags: hand the selection to the Metadata tool
+  $("bkTagsBtn").addEventListener("click", () => {
+    const ids = chosen();
+    if (!ids.length) return feedback("Select at least one video.", "danger");
+    YUM.editTags(ids);
+  });
+
   // Reply to comments across all selected videos
   $("bkFindBtn").addEventListener("click", async () => {
     const ids = chosen();

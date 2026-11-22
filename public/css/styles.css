@@ -229,3 +229,19 @@ textarea { resize: vertical; }
 .bulk-progress { margin-top: 12px; }
 .bulk-progress .status a { color: var(--success); }
 .comment-list small { display: block; margin-top: 4px; font-size: 12px; }
+
+/* Metadata (tags) */
+#tgModes { margin-bottom: 16px; }
+#tgModes .tab { font-size: 14px; }
+.tag-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.tag-chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+.tag-chip.add { border-color: rgba(46, 204, 113, .5); background: rgba(46, 204, 113, .14); }
+.tag-chip.remove { border-color: rgba(255, 92, 92, .5); background: rgba(255, 92, 92, .14); text-decoration: line-through; }
+.tag-lists { margin: 16px 0; padding: 12px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.tag-lists .row { align-items: flex-end; }
+.tag-lists .row + .row { margin-top: 8px; }
+.tag-diff { margin-top: 10px; }
+.tag-diff small { display: block; color: var(--muted); font-size: 12px; margin: 8px 0 4px; text-transform: uppercase; letter-spacing: .06em; }
+.tag-video-list small.tags { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#tgPreviewBtn { margin-top: 4px; }
+.apply-row [hidden] { display: none; } /* .btn sets display, which would override [hidden] */

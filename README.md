@@ -9,7 +9,7 @@ A set of YouTube tools that runs locally:
   - **Audio only:** MP3 (with cover art), M4A/AAC, Opus, FLAC, WAV, or the original stream; 96–320 kbps
   - **Section / duration selection:** download just part of a video or track (start/end slider or typed times like `1:23`, with an in-page preview). Clips fetch only the HLS segments that cover the range, 8 at a time, then trim locally, so a 30 s clip from a 3 h livestream takes a few seconds. Audio cuts are exact. Video cuts snap to keyframes unless you tick "frame-accurate"
   - Live progress (speed and ETA), cancel, and files auto-deleted after 1 hour
-- **Dashboard** (`/dashboard`, needs Google sign-in). Has two tools:
+- **Dashboard** (`/dashboard`, needs Google sign-in). Its tools:
   - **Mass Comment Reply:** scan a video's comments, filter by keyword, skip threads you already replied to, pick which ones to answer, and reply to all of them.
   - **Mass Description Editor:** pick videos from your uploads (search, select all, or paste links), then:
     - **replace** the whole description,
@@ -17,6 +17,8 @@ A set of YouTube tools that runs locally:
     - **add** text to the top or bottom.
 
     You see a before/after preview for every video before anything is saved. Titles, tags and categories are kept. You can download a JSON backup and revert with one click. YouTube's API quota allows about 200 updates a day.
+  - **Metadata:** bulk-edit tags across your videos (search by title or tag, select all). **Add** tags, **remove** them, or **replace** them all, with a before/after preview, YouTube's 500-character tag limit checked, and backup and revert. Save tag lists you reuse (stored in your browser) and add a list in one click.
+  - **Bulk Actions:** browse and filter all your videos, then download them, edit their descriptions or tags, or reply to their comments in one go.
 
 ## Requirements
 

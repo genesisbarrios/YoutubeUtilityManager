@@ -18,6 +18,7 @@ A set of YouTube tools that runs locally:
 
     You see a before/after preview for every video before anything is saved. Titles, tags and categories are kept. You can download a JSON backup and revert with one click. YouTube's API quota allows about 200 updates a day.
   - **Metadata:** bulk-edit tags across your videos (search by title or tag, select all). **Add** tags, **remove** them, or **replace** them all, with a before/after preview, YouTube's 500-character tag limit checked, and backup and revert. Save tag lists you reuse (stored in your browser) and add a list in one click.
+  - **Transfer & Duplicate:** connect more than one channel, then move videos between them. Each video is downloaded and re-uploaded with the same title, description, tags, category, visibility and thumbnail. **Transfer** deletes the original once the copy has finished processing; **Duplicate** keeps it. Limited to 3 videos a day (each upload costs 1,600 of YouTube's 10,000 daily API units). Views, likes, comments and the URL don't carry over, private videos can't be moved, and uploads from an API project that hasn't passed YouTube's audit stay private. Also links to Google's pages for deleting a channel or Gmail, which apps can't do.
   - **Bulk Actions:** browse and filter all your videos, then download them, edit their descriptions or tags, or reply to their comments in one go.
 
 ## Requirements

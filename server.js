@@ -4,6 +4,7 @@ require("dotenv").config({ path: require("path").join(__dirname, ".env") });
 const express = require("express");
 const path = require("path");
 const dl = require("./lib/downloader");
+const uploader = require("./lib/uploader");
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -67,6 +68,23 @@ app.delete("/api/jobs/:id", (req, res) => {
   const job = dl.getJob(req.params.id);
   if (job) job.cancel();
   res.json({ ok: true });
+});
+
+// ---------- Transfer: upload a finished download to another channel ----------
+// Body: { jobId, token, snippet, status, thumbnailUrl }. The token is the
+// destination account's OAuth token, used for this upload only.
+app.post("/api/uploads", wrap(async (req, res) => {
+  const { jobId, token, snippet, status, thumbnailUrl } = req.body || {};
+  const job = dl.getJob(jobId);
+  if (!job || !job.file) throw new Error("Download not found or expired. Try the transfer again.");
+  const up = uploader.startUpload({ file: job.file, token, snippet, status, thumbnailUrl });
+  res.status(201).json({ id: up.id });
+}));
+
+app.get("/api/uploads/:id", (req, res) => {
+  const up = uploader.getUpload(req.params.id);
+  if (!up) return res.status(404).json({ error: "Upload not found." });
+  res.json(up.state);
 });
 
 const server = app.listen(PORT, HOST, async () => {

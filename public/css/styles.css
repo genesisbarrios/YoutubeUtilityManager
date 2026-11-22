@@ -245,3 +245,14 @@ textarea { resize: vertical; }
 .tag-video-list small.tags { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #tgPreviewBtn { margin-top: 4px; }
 .apply-row [hidden] { display: none; } /* .btn sets display, which would override [hidden] */
+
+/* Transfer & Duplicate */
+.transfer-limits ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; font-size: 14px; }
+.account-list { list-style: none; margin: 8px 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.account-list li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface-2); font-size: 13px; }
+.account-list img { width: 22px; height: 22px; border-radius: 50%; }
+.account-list button { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 13px; padding: 0 2px; }
+.account-list button:hover { color: var(--danger); }
+.tf-thumb { align-self: flex-end; margin-bottom: 10px; }
+.close-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.video-list li.disabled { opacity: .45; cursor: not-allowed; }

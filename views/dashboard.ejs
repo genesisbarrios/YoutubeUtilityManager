@@ -18,6 +18,7 @@
         <li><strong>Mass Comment Reply</strong><span>Reply to many comments on a video at once, filtered by keyword.</span></li>
         <li><strong>Mass Description Editor</strong><span>Replace, find &amp; replace, or add text across many video descriptions.</span></li>
         <li><strong>Metadata</strong><span>Add, remove or replace tags across many videos at once, and keep saved tag lists to reuse.</span></li>
+        <li><strong>Transfer &amp; Duplicate</strong><span>Connect several channels and move videos between them (re-uploaded with the same details), or duplicate them.</span></li>
         <li><strong>Bulk Actions</strong><span>Browse, search and filter all your videos, then download them, edit their captions or reply to their comments in one go.</span></li>
       </ul>
       <button id="signInBtn" class="btn primary" type="button" disabled>Sign in with Google</button>
@@ -41,6 +42,7 @@
           <a href="#comments" data-tool-link="comments">Mass Comment Reply</a>
           <a href="#descriptions" data-tool-link="descriptions">Mass Description Editor</a>
           <a href="#metadata" data-tool-link="metadata">Metadata</a>
+          <a href="#transfer" data-tool-link="transfer">Transfer &amp; Duplicate</a>
           <a href="#bulk" data-tool-link="bulk">Bulk Actions</a>
           <a href="/">Downloader ↗</a>
         </nav>
@@ -225,6 +227,75 @@
         </div>
       </div>
 
+      <div class="card tool" data-tool="transfer" hidden>
+        <h2>Transfer &amp; Duplicate</h2>
+        <p class="muted">Move videos to another of your channels, or copy them. Each video is downloaded and re-uploaded with the same title, description, tags, category, visibility and thumbnail.</p>
+
+        <div class="alert transfer-limits">
+          <strong>Before you start</strong>
+          <ul>
+            <li><strong>Up to <span class="tf-limit">3</span> videos a day.</strong> Every upload uses most of YouTube's daily API allowance. The count resets at midnight Pacific time.</li>
+            <li><strong>Transfer deletes the original</strong> automatically once the new copy has finished processing. <strong>Duplicate</strong> keeps it.</li>
+            <li>Views, likes, comments, the link and the original publish date can't be moved. The new copy starts fresh.</li>
+            <li>Private videos can't be downloaded, so they can't be moved. Make them unlisted first.</li>
+            <li>The copy is made from YouTube's version of the video, so it's close to, but not exactly, your original file.</li>
+            <li>If this app's Google API project hasn't passed YouTube's audit, YouTube keeps uploads private until it does.</li>
+          </ul>
+        </div>
+
+        <h3 class="step"><span>1</span> Choose the channels</h3>
+        <div class="row">
+          <div class="field">
+            <label class="opt-label" for="tfFrom">From</label>
+            <select id="tfFrom"></select>
+          </div>
+          <div class="field">
+            <label class="opt-label" for="tfTo">To</label>
+            <select id="tfTo"></select>
+          </div>
+        </div>
+        <ul id="tfAccounts" class="account-list"></ul>
+        <button id="tfConnect" class="btn ghost small" type="button">+ Connect another account</button>
+        <p id="tfAcctMsg" class="hint"></p>
+
+        <h3 class="step"><span>2</span> Choose videos</h3>
+        <div class="row">
+          <div class="field"><input id="tfSearch" type="text" placeholder="Filter by title…"></div>
+          <button id="tfReload" class="btn ghost small" type="button">Reload videos</button>
+        </div>
+        <div class="matches-head"><span id="tfCount" class="muted">Choose a channel to move videos from.</span></div>
+        <ul id="tfList" class="video-list"></ul>
+
+        <h3 class="step"><span>3</span> Copy</h3>
+        <div class="row">
+          <div class="field narrow">
+            <label class="opt-label" for="tfPrivacy">Visibility of the copy</label>
+            <select id="tfPrivacy">
+              <option value="same">Same as the original</option>
+              <option value="private">Private</option>
+              <option value="unlisted">Unlisted</option>
+            </select>
+          </div>
+          <label class="check tf-thumb"><input id="tfThumb" type="checkbox" checked> Copy the thumbnail</label>
+        </div>
+        <p id="tfQuota" class="hint"></p>
+        <div class="apply-row">
+          <button id="tfTransferBtn" class="btn primary" type="button">Transfer selected</button>
+          <button id="tfDuplicateBtn" class="btn ghost" type="button">Duplicate selected</button>
+        </div>
+        <ul id="tfProgress" class="comment-list bulk-progress" hidden></ul>
+        <div id="tfFeedback" class="alert" hidden></div>
+
+        <h3 class="step"><span>!</span> Close an account</h3>
+        <p class="muted">Google doesn't let apps delete channels or Gmail accounts, so these open Google's own pages. Move the videos you want to keep first. Deleting can't be undone.</p>
+        <div class="close-links">
+          <a class="btn ghost small" href="https://www.youtube.com/account_advanced" target="_blank" rel="noopener">Delete a YouTube channel ↗</a>
+          <a class="btn ghost small" href="https://support.google.com/youtube/answer/55759" target="_blank" rel="noopener">How deleting a channel works ↗</a>
+          <a class="btn ghost small" href="https://myaccount.google.com/deleteservices" target="_blank" rel="noopener">Delete Gmail or another Google service ↗</a>
+          <a class="btn ghost small" href="https://myaccount.google.com/deleteaccount" target="_blank" rel="noopener">Delete the whole Google account ↗</a>
+        </div>
+      </div>
+
       <div class="card tool" data-tool="bulk" hidden>
         <h2>Bulk Actions</h2>
         <p class="muted">Every video on your channel in one list. Search and filter it, select the videos you want (or all of them), then download them, edit their captions or reply to their comments.</p>
@@ -352,6 +423,7 @@
   <script src="/js/dashboard.js"></script>
   <script src="/js/descriptions.js"></script>
   <script src="/js/tags.js"></script>
+  <script src="/js/transfer.js"></script>
   <script src="/js/bulk.js"></script>
 </body>
 </html>

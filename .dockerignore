@@ -1,0 +1,10 @@
+node_modules
+downloads
+.venv
+bin
+.env
+.env.local
+.env.*.local
+demo.mov
+.git
+.DS_Store

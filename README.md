@@ -73,3 +73,16 @@ The download engine in `lib/downloader.js` doesn't depend on any framework. `cre
 ## Legal
 
 Only download videos you own or have permission to use, and follow YouTube's Terms of Service.
+
+## Host it for Influanto
+
+Influanto's YouTube Downloader tool uses this server for the downloads (Influanto runs on Vercel, which can't run yt-dlp or ffmpeg). Influanto decides the quality cap (720p for free users, full quality for Pro) and starts each download through `POST /api/partner/jobs`. The browser then follows progress and downloads the file from this server directly, with a per-download access token.
+
+1. Deploy this repo with the `Dockerfile` (Railway, Render or Fly). Give it a few GB of disk; files are deleted after an hour.
+2. Set these environment variables on the host:
+   - `PARTNER_KEY`: a long random secret (`openssl rand -hex 32`). With it set, nobody else can start downloads here.
+   - `ALLOWED_ORIGINS`: `https://www.influanto.com,https://influanto.com`
+   - `MAX_ACTIVE_JOBS` (optional, default 4)
+3. In Influanto's Vercel settings, set `YT_DOWNLOADER_URL` to this server's URL and `YT_DOWNLOADER_KEY` to the same `PARTNER_KEY`.
+
+If YouTube starts refusing downloads ("Sign in to confirm you're not a bot"), the host's IP is being blocked. Redeploying to update yt-dlp fixes most other failures.
